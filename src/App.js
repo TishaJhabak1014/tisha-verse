@@ -142,10 +142,11 @@ const featuredProjects = [
     theme: 'blast'
   },
   {
-    title: 'Drive Atlas',
+    title: 'DriveAtlas',
     image: null,
-    description: 'A new project in progress.',
-    stack: [],
+    description: 'AI-powered document workspace that organizes and consolidates your Google Drive files with citation-grounded LLM drafts.',
+    details: 'A full-stack AI document knowledge workspace. You pick files and folders through the Google Drive Picker and sign in with OAuth 2.0/OIDC. The app scans nested Drive resources, extracts text from supported files, and manages account-scoped metadata in PostgreSQL. LLM-assisted consolidation has concise and detail-preserving modes. It uses prompt engineering, structured-output validation, and exact source-evidence checks to produce citation-grounded Markdown drafts, with notes on redundant content and flags for contradictions. Gemini tag suggestions and merge drafts are only applied after explicit user confirmation, and users can edit and export to Markdown. Security measures include selected-resource authorization, CSRF-protected sessions, optional retention of extracted text, and account-data deletion. It is containerized with Docker and has PostgreSQL schema migrations, health and readiness probes, and GitHub Actions CI.',
+    stack: ['Java', 'Spring Boot', 'React', 'TypeScript', 'PostgreSQL', 'Google Drive API', 'OAuth 2.0/OIDC', 'Gemini API', 'LangChain4j', 'Docker'],
     github: 'https://github.com/TishaJhabak1014/drive-atlas',
     liveStatus: 'Coming soon...',
     theme: 'drive'
@@ -167,7 +168,7 @@ function ProjectCard({ project, featured = false }) {
   return (
     <article className={`project-card${featured ? ` featured-project ${project.theme}` : ' archive-project'}`}>
       <div className="project-topline"><span>{featured ? 'FEATURED PROJECT' : 'SIDE PROJECT'}</span><span aria-hidden="true">↗</span></div>
-      {featured ? <div className="project-art" aria-hidden="true"><span>{project.theme === 'paper' ? 'paper' : 'graph'}<b>.</b></span><i /><i /><i /><i /></div> : <img className="project-image" src={`${process.env.PUBLIC_URL}/${project.image}`} alt="" />}
+      {featured ? <div className="project-art" aria-hidden="true"><span>{project.theme === 'paper' ? 'paper' : project.theme === 'drive' ? 'docs' : 'graph'}<b>.</b></span><i /><i /><i /><i /></div> : <img className="project-image" src={`${process.env.PUBLIC_URL}/${project.image}`} alt="" />}
       <h3>{project.title}</h3>
       <p className="project-description">{project.description}</p>
       {project.details && <details className="project-details"><summary>Project details</summary><p>{project.details}</p></details>}
