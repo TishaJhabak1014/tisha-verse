@@ -1,670 +1,279 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
-// Navigation Component
-const Navigation = ({ isMobile }) => {
+const navLinks = [
+  { href: '#about', label: 'About' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#writing', label: 'Writing' },
+  { href: '#contact', label: 'Contact' }
+];
+
+function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+  useEffect(() => {
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setIsMenuOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, []);
 
-  const navLinks = [
-    { href: '#about', label: 'About' },
-    { href: '#projects', label: 'Projects' },
-    { href: '#contact', label: 'Contact' }
-  ];
-
-  if (isMobile) {
-    return (
-      <nav style={{ position: 'fixed', top: 0, right: 0, zIndex: 50, padding: '1.5rem' }}>
-        <div style={{ position: 'relative' }}>
-          <button
-            onClick={toggleMenu}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              height: '24px',
-              width: '30px',
-              cursor: 'pointer',
-              background: 'none',
-              border: 'none',
-              padding: 0
-            }}
-          >
-            <span style={{
-              width: '100%',
-              height: '2px',
-              backgroundColor: 'black',
-              transition: 'all 0.3s ease-in-out',
-              transform: isMenuOpen ? 'rotate(45deg) translate(10px, 5px)' : 'none'
-            }} />
-            <span style={{
-              width: '100%',
-              height: '2px',
-              backgroundColor: 'black',
-              transition: 'all 0.3s ease-in-out',
-              opacity: isMenuOpen ? 0 : 1
-            }} />
-            <span style={{
-              width: '100%',
-              height: '2px',
-              backgroundColor: 'black',
-              transition: 'all 0.3s ease-in-out',
-              transform: isMenuOpen ? 'rotate(-45deg) translate(10px, -5px)' : 'none'
-            }} />
-          </button>
-          <div style={{
-            position: 'absolute',
-            top: '100%',
-            right: 0,
-            backgroundColor: 'white',
-            width: 'fit-content',
-            maxHeight: isMenuOpen ? '300px' : 0,
-            overflow: 'hidden',
-            transition: 'all 0.3s ease-in-out'
-          }}>
-            {navLinks.map(link => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={toggleMenu}
-                style={{
-                  display: 'block',
-                  padding: '25px',
-                  textAlign: 'center',
-                  fontSize: '1.5rem',
-                  color: 'black',
-                  textDecoration: 'none',
-                  transition: 'all 0.3s ease-in-out'
-                }}
-                onMouseEnter={(e) => {
-                  e.target.style.color = 'grey';
-                  e.target.style.textDecoration = 'underline';
-                }}
-                onMouseLeave={(e) => {
-                  e.target.style.color = 'black';
-                  e.target.style.textDecoration = 'none';
-                }}
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-        </div>
+  return (
+    <header className="site-header">
+      <nav className="site-nav" aria-label="Main navigation">
+        <a className="nav-brand" href="#profile" aria-label="Tisha, home"><span>T</span>J<span className="brand-dot">.</span></a>
+        <button
+          className={`menu-toggle${isMenuOpen ? ' is-open' : ''}`}
+          type="button"
+          aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isMenuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setIsMenuOpen((open) => !open)}
+        >
+          <span /><span /><span />
+        </button>
+        <ul id="primary-navigation" className={`nav-links${isMenuOpen ? ' is-open' : ''}`}>
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} onClick={() => setIsMenuOpen(false)}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
       </nav>
-    );
-  }
-
-  return (
-    <nav style={{
-      display: 'flex',
-      justifyContent: 'space-around',
-      alignItems: 'center',
-      height: '17vh'
-    }}>
-      <ul style={{
-        display: 'flex',
-        gap: '2rem',
-        listStyle: 'none',
-        fontSize: '1.5rem',
-        margin: 0,
-        padding: 0
-      }}>
-        {navLinks.map(link => (
-          <li key={link.href}>
-            <a
-              href={link.href}
-              style={{
-                color: 'black',
-                textDecoration: 'none',
-                transition: 'all 300ms ease'
-              }}
-              onMouseEnter={(e) => {
-                e.target.style.color = 'grey';
-                e.target.style.textDecoration = 'underline';
-                e.target.style.textUnderlineOffset = '1rem';
-              }}
-              onMouseLeave={(e) => {
-                e.target.style.color = 'black';
-                e.target.style.textDecoration = 'none';
-              }}
-            >
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    </header>
   );
-};
+}
 
-// Profile Section
-const ProfileSection = () => {
+function ProfileSection() {
   return (
-    <section id="profile" style={{
-      display: 'flex',
-      justifyContent: 'center',
-      gap: '5rem',
-      height: '80vh',
-      paddingTop: '4vh',
-      margin: '0 10rem',
-      boxSizing: 'border-box',
-      minHeight: 'fit-content'
-    }}>
-      <div style={{
-        display: 'flex',
-        height: '400px',
-        width: '400px',
-        margin: 'auto 0'
-      }}>
-        <img
-          src="https://api.dicebear.com/8.x/avataaars/svg?seed=Zoe&eyebrows=default,defaultNatural,sadConcernedNatural,unibrowNatural,upDown,upDownNatural&eyes=default&hairColor=724133,a55728,b58143,c93305,d6b370,e8e1e1,ecdcbf,f59797,2c1b18&skinColor=ae5d29,d08b5b,edb98a,f8d25c,614335,ffdbb4"
-          alt="avatar"
-        />
+    <section id="profile" className="hero section-shell">
+      <div className="hero-copy">
+        <p className="eyebrow"><span className="status-dot" /> HELLO, I'M TISHA <span className="hero-location">· KOLKATA, INDIA</span></p>
+        <h1>Thoughtful software.<br /><span>Useful by design.</span></h1>
+        <p className="hero-tagline">I love building tools that are scalable &amp; user-friendly!</p>
+        <div className="hero-actions">
+          <a className="button button-solid" href="#projects">Explore projects <span aria-hidden="true">↘</span></a>
+          <button className="button button-outline" type="button" onClick={() => window.open(`${process.env.PUBLIC_URL}/assets/Tisha__pdf.pdf`)}>Download CV</button>
+        </div>
+        <div className="social-links">
+          <a href="https://www.linkedin.com/in/tisha-jhabak-91a2a7206/" aria-label="LinkedIn">
+            <img src={`${process.env.PUBLIC_URL}/assets/linkedin.png`} alt="" />
+          </a>
+          <a href="https://github.com/TishaJhabak1014" aria-label="GitHub">
+            <img src={`${process.env.PUBLIC_URL}/assets/github.png`} alt="" />
+          </a>
+        </div>
       </div>
-      <div style={{
-        alignSelf: 'center',
-        textAlign: 'center'
-      }}>
-        <p style={{ textAlign: 'center', fontWeight: 600, margin: 0 }}>Hello, I'm</p>
-        <h1 style={{ fontSize: '3rem', textAlign: 'center', margin: 0 }}>Tisha</h1>
-        <p style={{ fontSize: '1.75rem', marginBottom: '1rem', margin: 0 }}>
-          I love building tools that are scalable & user-friendly!
-        </p>
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginTop: '1rem' }}>
-          <button
-            onClick={() => window.open(`${process.env.PUBLIC_URL}/assets/Tisha__pdf.pdf`)}
-            style={{
-              fontWeight: 600,
-              transition: 'all 300ms ease',
-              padding: '0.8rem',
-              width: '9rem',
-              borderRadius: '2rem',
-              border: 'rgb(53, 53, 53) 0.1rem solid',
-              background: 'none',
-              cursor: 'pointer',
-              fontFamily: 'Poppins, sans-serif',
-              fontSize: '1rem'
-            }}
-            onMouseEnter={(e) => {
-              e.target.style.background = 'rgb(53, 53, 53)';
-              e.target.style.color = 'white';
-            }}
-            onMouseLeave={(e) => {
-              e.target.style.background = 'none';
-              e.target.style.color = 'black';
-            }}
-          >
-            Download CV
-          </button>
-          <button
-            onClick={() => window.location.href = '#contact'}
-            style={{
-              fontWeight: 600,
-              transition: 'all 300ms ease',
-              padding: '0.8rem',
-              width: '9rem',
-              borderRadius: '2rem',
-              border: 'rgb(53, 53, 53) 0.1rem solid',
-              background: 'rgb(53, 53, 53)',
-              color: 'white',
-              cursor: 'pointer',
-              fontFamily: 'Poppins, sans-serif',
-              fontSize: '1rem'
-            }}
-            onMouseEnter={(e) => {
-              e.target.style.background = 'rgb(0, 0, 0)';
-            }}
-            onMouseLeave={(e) => {
-              e.target.style.background = 'rgb(53, 53, 53)';
-            }}
-          >
-            Contact Info
-          </button>
-        </div>
-        <div style={{
-          display: 'flex',
-          justifyContent: 'center',
-          marginTop: '1rem',
-          gap: '1rem'
-        }}>
+      <div className="hero-visual" aria-hidden="true">
+        <div className="avatar-frame">
           <img
-            src={`${process.env.PUBLIC_URL}/assets/linkedin.png`}
-            alt="LinkedIn"
-            style={{ cursor: 'pointer', height: '2rem' }}
-            onClick={() => window.location.href = 'https://www.linkedin.com/in/tisha-jhabak-91a2a7206/'}
-          />
-          <img
-            src={`${process.env.PUBLIC_URL}/assets/github.png`}
-            alt="GitHub"
-            style={{ cursor: 'pointer', height: '2rem' }}
-            onClick={() => window.location.href = 'https://github.com/TishaJhabak1014'}
+            src="https://api.dicebear.com/8.x/avataaars/svg?seed=Zoe&eyebrows=default,defaultNatural,sadConcernedNatural,unibrowNatural,upDown,upDownNatural&eyes=default&hairColor=724133,a55728,b58143,c93305,d6b370,e8e1e1,ecdcbf,f59797,2c1b18&skinColor=ae5d29,d08b5b,edb98a,f8d25c,614335,ffdbb4"
+            alt=""
           />
         </div>
+        <div className="hero-code"><span>const</span> curiosity = <b>true</b>;</div>
       </div>
     </section>
   );
-};
+}
 
-// Terminal Component
-const Terminal = () => {
-  const [displayedStatements, setDisplayedStatements] = useState([]);
+function Terminal() {
   const [showCursor, setShowCursor] = useState(true);
-
   const statements = [
-    { input: 'Tisha.currentLocation', return: '"Sydney, Australia"' },
-    { input: 'Tisha.contactInfo', return: '["<a href="mailto:iamtisha22@gmail.com" style="color: #94dce9;">iamtisha22@gmail.com</a>", "<a href="https://www.linkedin.com/in/tisha-jhabak-91a2a7206/" style="color: #94dce9;">LinkedIn</a>", "<a href="https://github.com/TishaJhabak1014" style="color: #94dce9;">GitHub</a>"]' },
-    { input: 'Tisha.resume',   return: '"<a href=\'https://tishajhabak1014.github.io/tisha-verse/assets/Tisha__pdf.pdf\' target=\'_blank\' style=\'color: #94dce9;\'>Tisha.resume</a>"' },
-    { input: 'Tisha.blogs', return: '"<a href="https://medium.com/@jhabaktisha22" target="_blank" style="color: #94dce9;">Tisha@medium</a>"' },
-    { input: 'Tisha.interests', return: '["travelling", "hiking", "MCU (Marvel Cinematic Universe)", "trying new cuisines"]' },
-    { input: 'Tisha.education', return: '"B. Software Engineering (Honours) - The University of Sydney, NSW"' },
-    { input: 'Tisha.skills', return: '["Java", "Python", "SQL", "JavaScript", "React", "Node.js", "Tensorflow", "Git"]' }
+    { input: 'Tisha.currentLocation', output: '"Kolkata, India"' },
+    { input: 'Tisha.education', output: '"B. Software Engineering (Honours) - The University of Sydney, NSW"' },
+    { input: 'Tisha.interests', output: '["travelling", "hiking", "MCU", "trying new cuisines"]' },
+    { input: 'Tisha.skills', output: '["Java", "Python", "SQL", "JavaScript", "React", "Node.js", "Tensorflow", "Git"]' }
   ];
 
   useEffect(() => {
-    setDisplayedStatements(statements);
-  }, []);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setShowCursor(prev => !prev);
-    }, 500);
-    return () => clearInterval(interval);
+    const interval = window.setInterval(() => setShowCursor((visible) => !visible), 500);
+    return () => window.clearInterval(interval);
   }, []);
 
   return (
-    <div style={{
-      backgroundColor: '#52546c',
-      borderRadius: '10px',
-      width: '80%',
-      boxShadow: '30px 30px 30px rgba(0, 0, 0, 0.1)'
-    }}>
-      <div style={{
-        display: 'flex',
-        background: 'linear-gradient(to bottom, #555 0%, #888 10%, #999 20%, #bbb 30%, #ddd 40%)',
-        padding: '10px',
-        borderRadius: '10px 10px 0 0'
-      }}>
-        <div style={{ width: '15px', height: '15px', borderRadius: '50%', backgroundColor: '#ff5f56', marginRight: '10px' }} />
-        <div style={{ width: '15px', height: '15px', borderRadius: '50%', backgroundColor: '#ffbd2e', marginRight: '10px' }} />
-        <div style={{ width: '15px', height: '15px', borderRadius: '50%', backgroundColor: '#27c93f' }} />
-      </div>
-      <div style={{ padding: '50px', fontFamily: '"Source Code Pro", monospace' }}>
-        {displayedStatements.map((statement, index) => (
-          <div key={index} style={{ marginBottom: '20px' }}>
-            <div style={{ color: '#cfc1c1', fontWeight: 600 }}>
-              &gt; {statement.input}
-            </div>
-            <div
-              style={{ color: '#e4cc77' }}
-              dangerouslySetInnerHTML={{ __html: statement.return }}
-            />
+    <div className="terminal">
+      <div className="terminal-chrome" aria-hidden="true"><span /><span /><span /></div>
+      <div className="terminal-content">
+        {statements.map((statement) => (
+          <div className="terminal-statement" key={statement.input}>
+            <div className="terminal-input">&gt; {statement.input}</div>
+            <div className="terminal-output">{statement.output}</div>
           </div>
         ))}
-        <div style={{ color: '#cfc1c1', fontWeight: 800 }}>
-          &gt; {showCursor && '|'}
-        </div>
+        <div className="terminal-input">&gt; {showCursor && '|'}</div>
       </div>
     </div>
   );
-};
+}
 
-// About Section
-const AboutSection = () => {
+function AboutSection() {
   return (
-    <section id="about" style={{
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'center',
-      alignItems: 'center',
-      height: '100vh',
-      marginBottom: '5rem'
-    }}>
-      <p style={{ textAlign: 'center', fontWeight: 600, margin: 0 }}>Learn More</p>
-      <h1 style={{ fontSize: '3rem', textAlign: 'center', marginBottom: '50px', margin: '0 0 50px 0' }}>About me</h1>
+    <section id="about" className="about-section section-shell">
+      <div className="section-heading">
+        <p className="eyebrow">01 / A LITTLE ABOUT ME</p>
+        <h2 className="section-title">Curiosity, with a keyboard.</h2>
+      </div>
+      <p className="about-intro">I’m a software engineering graduate who enjoys building practical, thoughtful tools. From research discovery to dependency security, I like turning complex problems into experiences that feel clear and useful.</p>
       <Terminal />
     </section>
   );
-};
+}
 
-// Project Card Component
-const ProjectCard = ({ project }) => {
+const featuredProjects = [
+  {
+    title: 'PaperMind',
+    image: null,
+    description: 'AI research assistant that turns scholarly search into an explorable citation graph.',
+    details: 'A full-stack generative AI research assistant. It pulls papers and citations from the Semantic Scholar Graph API, stores them, and lets you explore them across multiple hops as an interactive graph. The graph shows supporting and opposing citation relationships, with citation-weighted nodes, filters, and navigation that syncs between the graph and the paper list. Example-driven prompt engineering gives consistent, structured LLM summaries, and a .docx export sends them to Google Drive. In a user evaluation (n=25), literature review time dropped from 12.0 to 4.5 minutes per paper.',
+    stack: ['Java', 'Spring Boot', 'React.js', 'vis-network', 'PostgreSQL', 'OAuth 2.0', 'Gemini API', 'Docker'],
+    github: 'https://github.com/TishaJhabak1014/paper-mind',
+    demo: 'https://paper-mind-8ac.pages.dev',
+    theme: 'paper'
+  },
+  {
+    title: 'Blast Radius',
+    image: null,
+    description: 'Maps CVE blast radius across transitive package dependencies using a graph database.',
+    details: 'A dependency and vulnerability explorer backed by the CognoDB graph database. Given a CVE, it answers “which services ship this vulnerable package, directly or transitively, and who owns each one?” as a variable-depth traversal (DEPENDS_ON*1..6) in Cypher, instead of a fixed number of SQL self-joins or a recursive CTE. It also has a shortest-path finder between any two packages, a force-directed dependency graph drawn on a canvas with no visualization library, and a “Report CVE” write path that shows the blast radius is computed live, not precomputed.',
+    stack: ['Node.js', 'Express', 'CognoDB', 'Cypher', 'Neo4j driver', 'Vanilla JS', 'Canvas'],
+    github: 'https://github.com/TishaJhabak1014/blast-radius',
+    demo: 'https://blast-radius-uxla.onrender.com/',
+    theme: 'blast'
+  },
+  {
+    title: 'Drive Atlas',
+    image: null,
+    description: 'A new project in progress.',
+    stack: [],
+    github: 'https://github.com/TishaJhabak1014/drive-atlas',
+    liveStatus: 'Coming soon...',
+    theme: 'drive'
+  }
+];
+
+const moreProjects = [
+  { title: 'Hue Hunt', image: 'assets/hue-hunt.png', description: 'Hue Hunt is a fun Chrome extension that simplifies color picking tasks for designers, developers, and anyone seeking inspiration from the colors around them. With Hue Hunt, users can effortlessly capture any color on their screen, copy or reset their saved history in clicks!', github: 'https://github.com/TishaJhabak1014/hue-hunt', demo: 'https://drive.google.com/file/d/1VSIjNL4RHVdcjRLKx54cZqa90lmeGOJ6/view?usp=sharing' },
+  { title: 'Canvas Craft', image: 'assets/canvascraft.png', description: 'Transform your images effortlessly with this Image Editor in JavaScript. Apply filters, adjust brightness, rotate, flip, and save your edits seamlessly!', github: 'https://github.com/TishaJhabak1014/canvas-craft', demo: 'https://tishajhabak1014.github.io/canvas-craft/' },
+  { title: 'Concussion Action Plan', image: 'assets/capp.png', description: 'CAPApp: Revolutionizing Concussion Care. Our mission? To make identifying and managing concussions as easy as a tap on your smartphone. With intuitive design and powerful detection features, CAPApp is your trusted ally in athlete safety.', github: 'https://bitbucket.org/soft3888m1201p05/soft3888_m12_01_p05/src/main/', demo: 'https://drive.google.com/file/d/1_yg5f8vFvWJq3iTWd6-y-elcifogMnMO/view?usp=drive_link' },
+  { title: 'ReVibe', image: 'assets/revibe.png', description: 'Empowering sustainable living with ReVibe: Track your waste reduction journey and earn rewards by scanning reusable items at partnered shops! This app has been developed with flutter technology, as a part of Google Solution Challenge 2024\'s targeting Sustainable Development Goals.', github: 'https://github.com/TishaJhabak1014/ReVibe', demo: 'https://www.youtube.com/watch?v=1LDtl2BBLfc' },
+  { title: 'Pixcelerator', image: 'assets/project-2.png', description: 'Pixcelerator offers users a captivating journey into the realm of visual artistry. From the mesmerizing allure of neural style transfers to the whimsical charm of cartoonification, Pixelerator invites users to explore digital creativity!', github: 'https://github.com/TishaJhabak1014/pixcelerator', demo: 'https://github.com/TishaJhabak1014/pixcelerator' },
+  { title: 'Campus Eats', image: 'assets/project-3.png', description: 'CampusEats revolutionizes how students dine near USYD. With seamless integration of Google API, we provide tailored food recommendations at your fingertips. Say goodbye to indecision and hello to culinary bliss with CampusEats!', github: 'https://github.com/TishaJhabak1014/campus-eats', demo: null },
+  { title: 'Doodlew', image: 'assets/doodlew.png', description: 'A user-friendly drawing app for quick sketches and doodles. Simple, intuitive, and perfect for unleashing your creativity! Implementing methods acquired from Practical Javascript, such as formulating requirements, iterating, and organizing the application as an MVC, allowing me to establish a stronger groundwork.', github: 'https://github.com/TishaJhabak1014/doodlew/', demo: 'https://tishajhabak1014.github.io/doodlew/' },
+  { title: 'Lexical Lasso', image: 'assets/lexicallasso.png', description: 'Lexical Lasso is a captivating Hangman game implementation where players rope in words by guessing letters, all to the tune of Wild West-inspired melodies. Enjoy some time of wordplay fun, and keep your guesses sharp as the music plays!', github: 'https://github.com/TishaJhabak1014/lexical-lasso', demo: 'https://tishajhabak1014.github.io/lexical-lasso' }
+];
+
+function ProjectCard({ project, featured = false }) {
   return (
-    <div style={{
-      background: 'rgb(250, 250, 250)',
-      border: 'none',
-      boxShadow: '30px 30px 30px rgba(0, 0, 0, 0.1)',
-      padding: '1.5rem',
-      borderRadius: '2rem',
-      textAlign: 'center',
-      height: '90vh',
-      position: 'relative'
-    }}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
-        <img
-          src={`${process.env.PUBLIC_URL}/${project.image}`}
-          alt={project.title}
-          style={{
-            borderRadius: '2rem',
-            width: '90%',
-            height: '200px',
-            margin: '0 auto'
-          }}
-        />
-        <p style={{
-          padding: '8px',
-          textAlign: 'justify',
-          lineHeight: 1.5,
-          height: '200px',
-          margin: 0
-        }}>
-          {project.description}
-        </p>
+    <article className={`project-card${featured ? ` featured-project ${project.theme}` : ' archive-project'}`}>
+      <div className="project-topline"><span>{featured ? 'FEATURED PROJECT' : 'SIDE PROJECT'}</span><span aria-hidden="true">↗</span></div>
+      {featured ? <div className="project-art" aria-hidden="true"><span>{project.theme === 'paper' ? 'paper' : 'graph'}<b>.</b></span><i /><i /><i /><i /></div> : <img className="project-image" src={`${process.env.PUBLIC_URL}/${project.image}`} alt="" />}
+      <h3>{project.title}</h3>
+      <p className="project-description">{project.description}</p>
+      {project.details && <details className="project-details"><summary>Project details</summary><p>{project.details}</p></details>}
+      {project.stack && <ul className="tech-stack" aria-label="Technology stack">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>}
+      <div className="project-actions">
+        <a className="button button-outline" href={project.github} target="_blank" rel="noreferrer">View code <span aria-hidden="true">↗</span></a>
+        {project.demo && <a className="button button-solid" href={project.demo} target="_blank" rel="noreferrer">Live project <span aria-hidden="true">↗</span></a>}
+        {project.liveStatus && <span className="project-live-status"><i aria-hidden="true" /> Live: {project.liveStatus}</span>}
       </div>
-      <h2 style={{
-        margin: '1rem',
-        color: 'black',
-        fontSize: '1.75rem',
-        fontWeight: 600
-      }}>
-        {project.title}
-      </h2>
-      <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem' }}>
-        <button
-          onClick={() => window.open(project.github, '_blank')}
-          style={{
-            color: 'black',
-            boxShadow: '30px 30px 30px rgba(0, 0, 0, 0.1)',
-            fontWeight: 600,
-            transition: 'all 300ms ease',
-            padding: '0.8rem',
-            width: '9rem',
-            borderRadius: '2rem',
-            border: 'rgb(53, 53, 53) 0.1rem solid',
-            background: 'none',
-            cursor: 'pointer',
-            fontFamily: 'Poppins, sans-serif',
-            fontSize: '1rem'
-          }}
-          onMouseEnter={(e) => {
-            e.target.style.background = 'rgb(53, 53, 53)';
-            e.target.style.color = 'white';
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.background = 'none';
-            e.target.style.color = 'black';
-          }}
-        >
-          View Source
-        </button>
-        {project.demo && (
-          <button
-            onClick={() => window.open(project.demo, '_blank')}
-            style={{
-              color: 'black',
-              boxShadow: '30px 30px 30px rgba(0, 0, 0, 0.1)',
-              fontWeight: 600,
-              transition: 'all 300ms ease',
-              padding: '0.8rem',
-              width: '9rem',
-              borderRadius: '2rem',
-              border: 'rgb(53, 53, 53) 0.1rem solid',
-              background: 'none',
-              cursor: 'pointer',
-              fontFamily: 'Poppins, sans-serif',
-              fontSize: '1rem'
-            }}
-            onMouseEnter={(e) => {
-              e.target.style.background = 'rgb(53, 53, 53)';
-              e.target.style.color = 'white';
-            }}
-            onMouseLeave={(e) => {
-              e.target.style.background = 'none';
-              e.target.style.color = 'black';
-            }}
-          >
-            Live Demo
-          </button>
-        )}
-      </div>
-    </div>
+    </article>
   );
-};
+}
 
-// Projects Section
-const ProjectsSection = () => {
-  const projects = [
+function WritingSection() {
+  const writeUps = [
     {
-      title: 'Hue Hunt',
-      image: 'assets/hue-hunt.png',
-      description: 'Hue Hunt is a fun Chrome extension that simplifies color picking tasks for designers, developers, and anyone seeking inspiration from the colors around them. With Hue Hunt, users can effortlessly capture any color on their screen, copy or reset their saved history in clicks!',
-      github: 'https://github.com/TishaJhabak1014/hue-hunt',
-      demo: 'https://drive.google.com/file/d/1VSIjNL4RHVdcjRLKx54cZqa90lmeGOJ6/view?usp=sharing'
+      title: 'Top 3 Design Patterns That Actually Matter: A Fun Dive into Software Engineering’s Greatest Hits',
+      description: 'A practical, approachable look at three software design patterns and the problems they help solve.',
+      href: 'https://medium.com/@jhabaktisha22/top-3-design-patterns-that-actually-matter-a-fun-dive-into-software-engineerings-greatest-hits-2452e5e23d2a'
     },
     {
-      title: 'Canvas Craft',
-      image: 'assets/canvascraft.png',
-      description: 'Transform your images effortlessly with this Image Editor in JavaScript. Apply filters, adjust brightness, rotate, flip, and save your edits seamlessly!',
-      github: 'https://github.com/TishaJhabak1014/canvas-craft',
-      demo: 'https://tishajhabak1014.github.io/canvas-craft/'
-    },
-    {
-      title: 'Concussion Action Plan',
-      image: 'assets/capp.png',
-      description: 'CAPApp: Revolutionizing Concussion Care. Our mission? To make identifying and managing concussions as easy as a tap on your smartphone. With intuitive design and powerful detection features, CAPApp is your trusted ally in athlete safety.',
-      github: 'https://bitbucket.org/soft3888m1201p05/soft3888_m12_01_p05/src/main/',
-      demo: 'https://drive.google.com/file/d/1_yg5f8vFvWJq3iTWd6-y-elcifogMnMO/view?usp=drive_link'
-    },
-    {
-      title: 'ReVibe',
-      image: 'assets/revibe.png',
-      description: 'Empowering sustainable living with ReVibe: Track your waste reduction journey and earn rewards by scanning reusable items at partnered shops! This app has been developed with flutter technology, as a part of Google Solution Challenge 2024\'s targeting Sustainable Development Goals.',
-      github: 'https://github.com/TishaJhabak1014/ReVibe',
-      demo: 'https://www.youtube.com/watch?v=1LDtl2BBLfc'
-    },
-    {
-      title: 'Pixcelerator',
-      image: 'assets/project-2.png',
-      description: 'Pixcelerator offers users a captivating journey into the realm of visual artistry. From the mesmerizing allure of neural style transfers to the whimsical charm of cartoonification, Pixelerator invites users to explore digital creativity!',
-      github: 'https://github.com/TishaJhabak1014/pixcelerator',
-      demo: 'https://github.com/TishaJhabak1014/pixcelerator'
-    },
-    {
-      title: 'Campus Eats',
-      image: 'assets/project-3.png',
-      description: 'CampusEats revolutionizes how students dine near USYD. With seamless integration of Google API, we provide tailored food recommendations at your fingertips. Say goodbye to indecision and hello to culinary bliss with CampusEats!',
-      github: 'https://github.com/TishaJhabak1014/campus-eats',
-      demo: null
-    },
-    {
-      title: 'Doodlew',
-      image: 'assets/doodlew.png',
-      description: 'A user-friendly drawing app for quick sketches and doodles. Simple, intuitive, and perfect for unleashing your creativity! Implementing methods acquired from Practical Javascript, such as formulating requirements, iterating, and organizing the application as an MVC, allowing me to establish a stronger groundwork.',
-      github: 'https://github.com/TishaJhabak1014/doodlew/',
-      demo: 'https://tishajhabak1014.github.io/doodlew/'
-    },
-    {
-      title: 'Lexical Lasso',
-      image: 'assets/lexicallasso.png',
-      description: 'Lexical Lasso is a captivating Hangman game implementation where players rope in words by guessing letters, all to the tune of Wild West-inspired melodies. Enjoy some time of wordplay fun, and keep your guesses sharp as the music plays!',
-      github: 'https://github.com/TishaJhabak1014/lexical-lasso',
-      demo: 'https://tishajhabak1014.github.io/lexical-lasso'
+      title: '2 Scrum Agile Goals and Methods',
+      description: 'A write-up on Scrum goals and the methods teams use to work toward them.',
+      href: 'https://medium.com/@jhabaktisha22/2-scrum-agile-goals-and-methods-f99755d8d37d'
     }
   ];
 
   return (
-    <section id="projects" style={{
-      position: 'relative',
-      paddingTop: '4vh',
-      margin: '0 10rem',
-      boxSizing: 'border-box',
-      minHeight: 'fit-content'
-    }}>
-      <p style={{ textAlign: 'center', fontWeight: 600, margin: 0 }}>Check Out</p>
-      <h1 style={{ fontSize: '3rem', textAlign: 'center', margin: 0 }}>My Projects</h1>
-      <div style={{
-        display: 'flex',
-        justifyContent: 'center',
-        flexDirection: 'column'
-      }}>
-        <div style={{
-          display: 'flex',
-          gap: '2rem',
-          marginBottom: '2rem',
-          marginTop: '2rem',
-          flexWrap: 'wrap'
-        }}>
-          {projects.map((project, index) => (
-            <div key={index} style={{ flex: '1', minWidth: '300px' }}>
-              <ProjectCard project={project} />
-            </div>
-          ))}
-        </div>
+    <section id="writing" className="writing-section section-shell">
+      <div className="section-heading">
+        <p className="eyebrow">03 / NOTES &amp; WRITE-UPS</p>
+        <h2 className="section-title">Ideas, written down.</h2>
       </div>
-      <img
-        src={`${process.env.PUBLIC_URL}/assets/arrow.png`}
-        alt="Arrow"
-        style={{
-          position: 'absolute',
-          right: '-5rem',
-          bottom: '2.5rem',
-          height: '2rem',
-          cursor: 'pointer',
-          transform: 'rotate(180deg)'
-        }}
-        onClick={() => window.location.href = '#profile'}
-      />
+      <div className="writing-grid">
+        {writeUps.map((writeUp) => (
+          <a className="writing-card" href={writeUp.href} key={writeUp.href} target="_blank" rel="noreferrer">
+            <div className="writing-meta"><span>ENGINEERING · MEDIUM</span><span aria-hidden="true">↗</span></div>
+            <h3>{writeUp.title}</h3>
+            <p>{writeUp.description}</p>
+            <span className="writing-link">Read on Medium <span aria-hidden="true">↗</span></span>
+          </a>
+        ))}
+      </div>
+      <a className="writing-all" href="https://medium.com/@jhabaktisha22" target="_blank" rel="noreferrer">Explore all write-ups <span aria-hidden="true">↗</span></a>
     </section>
   );
-};
+}
 
-// Contact Section
-const ContactSection = () => {
+function ProjectsSection() {
+  const [showMore, setShowMore] = useState(false);
   return (
-    <section id="contact" style={{
-      display: 'flex',
-      justifyContent: 'center',
-      flexDirection: 'column',
-      height: '70vh',
-      marginTop: '100px',
-      margin: '100px 10rem 0 10rem'
-    }}>
-      <p style={{ textAlign: 'center', fontWeight: 600, margin: 0 }}>Get in Touch?</p>
-      <h1 style={{ fontSize: '3rem', textAlign: 'center', margin: 0 }}>Reach Out</h1>
-      <div style={{
-        display: 'flex',
-        justifyContent: 'center',
-        borderRadius: '2rem',
-        border: 'rgb(53, 53, 53) 0.1rem solid',
-        borderColor: 'rgb(163, 163, 163)',
-        background: 'rgb(250, 250, 250)',
-        margin: '2rem auto',
-        padding: '0.5rem'
-      }}>
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '0.5rem',
-          margin: '1rem'
-        }}>
-          <img src={`${process.env.PUBLIC_URL}/assets/email.png`} alt="Email" style={{ height: '2.5rem' }} />
-          <p style={{ fontSize: 'larger', margin: 0 }}>
-            <a href="mailto:iamtisha22@gmail.com" style={{ color: 'rgb(85, 85, 85)', textDecoration: 'none' }}>
-              iamtisha22@gmail.com
-            </a>
-          </p>
+    <section id="projects" className="projects-section section-shell">
+      <div className="section-heading project-heading">
+        <div><p className="eyebrow">02 / SELECTED WORK</p><h2 className="section-title">Projects that solve<br className="desktop-break" /> real problems.</h2></div>
+        <p className="section-note">A few things I’ve been building lately. Open a project for the deeper story.</p>
+      </div>
+      <div className="project-grid featured-grid">
+        {featuredProjects.map((project) => <ProjectCard key={project.title} project={project} featured />)}
+      </div>
+      <div className="archive-heading"><span>THE PROJECT ARCHIVE</span><span>{String(moreProjects.length).padStart(2, '0')} BUILDS</span></div>
+      {showMore && <div className="project-grid archive-grid">{moreProjects.map((project) => <ProjectCard key={project.title} project={project} />)}</div>}
+      <button className="load-more-button" type="button" aria-expanded={showMore} onClick={() => setShowMore((visible) => !visible)}>{showMore ? 'Show fewer projects' : 'Load more projects'} <span aria-hidden="true">{showMore ? '↑' : '↓'}</span></button>
+    </section>
+  );
+}
+
+function ContactSection() {
+  return (
+    <section id="contact" className="contact-section section-shell">
+      <p className="eyebrow">Get in Touch?</p>
+      <h2 className="section-title">Reach Out</h2>
+      <div className="contact-links">
+        <div className="contact-item">
+          <img src={`${process.env.PUBLIC_URL}/assets/email.png`} alt="" />
+          <a href="mailto:iamtisha22@gmail.com">iamtisha22@gmail.com</a>
         </div>
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '0.5rem',
-          margin: '1rem'
-        }}>
-          <img src={`${process.env.PUBLIC_URL}/assets/linkedin.png`} alt="LinkedIn" style={{ height: '2rem' }} />
-          <p style={{ fontSize: 'larger', margin: 0 }}>
-            <a href="https://www.linkedin.com/in/tisha-jhabak-91a2a7206/" style={{ color: 'rgb(85, 85, 85)', textDecoration: 'none' }}>
-              LinkedIn
-            </a>
-          </p>
+        <div className="contact-item">
+          <img src={`${process.env.PUBLIC_URL}/assets/linkedin.png`} alt="" />
+          <a href="https://www.linkedin.com/in/tisha-jhabak-91a2a7206/">LinkedIn</a>
         </div>
       </div>
     </section>
   );
-};
+}
 
-// Footer Component
-const Footer = () => {
+function Footer() {
   const currentYear = new Date().getFullYear();
-  
   return (
-    <footer style={{ height: '26vh', margin: '0 1rem' }}>
-      <p style={{ textAlign: 'center', margin: 0 }}>Thanks for dropping by : )</p>
-      <br />
-      <p style={{ textAlign: 'center', margin: 0 }}>Copyright © 2022-{currentYear} Tisha Jhabak. All Rights Reserved.</p>
+    <footer className="site-footer">
+      <p>Thanks for dropping by : )</p>
+      <p>Copyright © 2022-{currentYear} Tisha Jhabak. All Rights Reserved.</p>
     </footer>
   );
-};
+}
 
-// Main App Component
 export default function App() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 1200);
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
   return (
-    <div style={{
-      fontFamily: '"Poppins", sans-serif',
-      backgroundColor: '#f1e4d9',
-      margin: 0,
-      padding: 0
-    }}>
-      <style>
-        {`
-          @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap");
-          @import url("https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap");
-          
-          * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-          }
-          
-          html {
-            scroll-behavior: smooth;
-          }
-          
-          body {
-            margin: 0;
-            padding: 0;
-            font-family: "Poppins", sans-serif;
-            background-color: #f1e4d9;
-          }
-          
-          p {
-            color: rgb(85, 85, 85);
-          }
-          
-          h1, h2, h3, h4, h5, h6 {
-            margin: 0;
-            padding: 0;
-          }
-        `}
-      </style>
-      <Navigation isMobile={isMobile} />
-      <ProfileSection />
-      <AboutSection />
-      <ProjectsSection />
-      <ContactSection />
+    <div className="portfolio">
+      <Navigation />
+      <main>
+        <ProfileSection />
+        <AboutSection />
+        <ProjectsSection />
+        <WritingSection />
+        <ContactSection />
+      </main>
       <Footer />
     </div>
   );
