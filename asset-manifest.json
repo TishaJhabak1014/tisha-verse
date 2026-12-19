@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/tisha-verse/static/css/main.15f77111.css",
-    "main.js": "/tisha-verse/static/js/main.172815bc.js",
+    "main.css": "/tisha-verse/static/css/main.f70e4f00.css",
+    "main.js": "/tisha-verse/static/js/main.4e5b729b.js",
     "index.html": "/tisha-verse/index.html",
-    "main.15f77111.css.map": "/tisha-verse/static/css/main.15f77111.css.map",
-    "main.172815bc.js.map": "/tisha-verse/static/js/main.172815bc.js.map"
+    "main.f70e4f00.css.map": "/tisha-verse/static/css/main.f70e4f00.css.map",
+    "main.4e5b729b.js.map": "/tisha-verse/static/js/main.4e5b729b.js.map"
   },
   "entrypoints": [
-    "static/css/main.15f77111.css",
-    "static/js/main.172815bc.js"
+    "static/css/main.f70e4f00.css",
+    "static/js/main.4e5b729b.js"
   ]
 }
